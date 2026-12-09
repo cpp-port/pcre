@@ -1,0 +1,28 @@
+if(NOT SDK_DIR OR NOT STORAGE_PROFILE_DIR)
+    message(FATAL_ERROR "SDK_DIR and STORAGE_PROFILE_DIR are required")
+endif()
+
+file(MAKE_DIRECTORY "${STORAGE_PROFILE_DIR}/include")
+file(MAKE_DIRECTORY "${STORAGE_PROFILE_DIR}/library")
+file(MAKE_DIRECTORY "${STORAGE_PROFILE_DIR}/binary")
+
+if(EXISTS "${SDK_DIR}/include/pcre2.h")
+    file(COPY_FILE "${SDK_DIR}/include/pcre2.h" "${STORAGE_PROFILE_DIR}/include/pcre2.h")
+endif()
+
+if(MSVC)
+    if(EXISTS "${SDK_DIR}/lib/pcre.lib")
+        file(COPY_FILE "${SDK_DIR}/lib/pcre.lib" "${STORAGE_PROFILE_DIR}/library/pcre.lib")
+    endif()
+else()
+    if(EXISTS "${SDK_DIR}/lib/libpcre.dll.a")
+        file(COPY_FILE "${SDK_DIR}/lib/libpcre.dll.a" "${STORAGE_PROFILE_DIR}/library/libpcre.dll.a")
+    endif()
+endif()
+
+if(EXISTS "${SDK_DIR}/bin/pcre.dll")
+    file(COPY_FILE "${SDK_DIR}/bin/pcre.dll" "${STORAGE_PROFILE_DIR}/binary/pcre.dll")
+endif()
+if(EXISTS "${SDK_DIR}/bin/pcre.pdb")
+    file(COPY_FILE "${SDK_DIR}/bin/pcre.pdb" "${STORAGE_PROFILE_DIR}/binary/pcre.pdb")
+endif()
