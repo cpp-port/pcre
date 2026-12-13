@@ -1,0 +1,13 @@
+include("${CMAKE_CURRENT_LIST_DIR}/../cmake/ExternalPort.cmake")
+external_port_source(pcre "${PCRE2_SOURCE_DIR}" "${PCRE2_URL}" "${archive_hash}" upstream_source)
+
+set(BUILD_SHARED_LIBS ON CACHE BOOL "Build shared PCRE2" FORCE)
+set(BUILD_STATIC_LIBS OFF CACHE BOOL "Build static PCRE2" FORCE)
+set(PCRE2_BUILD_PCRE2_16 OFF)
+set(PCRE2_BUILD_PCRE2_32 OFF)
+set(PCRE2_BUILD_PCRE2GREP OFF)
+set(PCRE2_BUILD_TESTS OFF)
+set(PCRE2_SUPPORT_JIT OFF)
+add_subdirectory("${upstream_source}" upstream EXCLUDE_FROM_ALL)
+external_port_install_macos_library(pcre2-8-shared pcre)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/upstream/pcre2.h" DESTINATION include)
