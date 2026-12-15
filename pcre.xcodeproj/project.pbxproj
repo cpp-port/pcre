@@ -45,7 +45,7 @@
 			name = "Provision dynamic library";
 			outputPaths = (
 				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/include/pcre2.h",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/include/pcre2.h",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
