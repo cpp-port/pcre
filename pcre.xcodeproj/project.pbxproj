@@ -38,8 +38,8 @@
 		};
 		216BED8737851C4A2D328623 /* Provision dynamic library */ = {
 			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
+			dependencyFile = "$(DERIVED_FILE_DIR)/provision_port.d";
 			files = ();
 			inputPaths = ("$(SRCROOT)/../xcode/provision-dylib.sh");
 			name = "Provision dynamic library";
